@@ -5,8 +5,6 @@ gradient-based и Fisher-методы, LLM unlearning (RMU, DPO, task arithmetic
 а также оценка (MIA / utility / efficiency) и анализ геометрии весов и представлений,
 который уже ведётся в `experiments/convolutional`.
 
----
-
 ## Содержание
 1. [Обзорные статьи (surveys)](#1-обзорные-статьи)
 2. [Фундаментальные / точные методы](#2-фундаментальные--точные-методы)
@@ -309,3 +307,33 @@ gradient-based и Fisher-методы, LLM unlearning (RMU, DPO, task arithmetic
 - **Правка весов без пересчёта BN-статистик искажает выводы.** 2609.08901 — обязательный контроль: в нашей CNN BatchNorm есть в каждом блоке, и рассогласование весов и running-статистик легко принять за забывание.
 - **Критерий приёмки в LLM уже занят — это меняет план LLM-ветки.** 2607.19442 сделал «восстановление до эталона» строго: 45 ячеек (5 архитектур), 820 кандидатов, аудит собственного эталона через свои же фильтры, калибровка порогов по шуму репликации, состязательная панель и теорема об идентифицируемости. ⇒ заявлять «мы предлагаем критерий забывания» нельзя. Что остаётся: (а) **объяснение механизма** — пер-слойная gauge-скорректированная геометрия «почему восстановление ≠ подавление» (POUR/DAMP этого не делают, а работа 2607.19442 поведенческая); (б) **метод**, доходящий до шумовой полосы репликации (лучшие методы дают oracle-KL 2–4 при шуме ~0.8 — попасть внутрь не смог никто); (в) **перенос рамки в vision** на наши 10 оракулов CIFAR-10, где измерен кросс-модальный аналог их TOFU-вывода (эталон тоже линейно декодирует забытый класс: 0.850 против 0.910 у базы).
 - **Ниша «распределенческого» разобучения закрыта дважды.** MU-OT (CIKM 2025) формулирует разобучение как выравнивание распределений forget→retain через оптимальный транспорт, SCAR (2404.12922) — как выравнивание на ближайший чужой класс по Махаланобису = с учётом ковариации ($X^\top X$), DLFD (2409.14747) — как распределенческое дистанцирование, Opt-Out (ACL 2025) и UOT — транспорт в LLM и генеративных моделях. ⇒ «наша» идея транспорта вторых моментов — это сборка из известных частей; искать надо в объяснении и в качестве цели, а не в самом операторе.
+
+
+
+
+
+# На проверку (новые источники)
+
+### Фундаментальные работы
+1. Bourtoule, L., et al. (2021). *Machine Unlearning (SISA)*. IEEE S&P.
+2. Koh, P. W., & Liang, P. (2017). *Understanding Black-box Predictions via Influence Functions*. ICML.
+3. Guo, C., et al. (2020). *Certified Data Removal from Machine Learning Models*. ICML.
+
+### Approximate Unlearning & Deep Learning
+4. Golatkar, A., et al. (2020). *Eternal Sunshine of the Spotless Net: Fisher Forgetting*.
+5. Zhao, J., et al. (2024). *A Survey of Machine Unlearning*.
+
+### LLM Unlearning (Фронтир)
+6. Li, C., et al. (2024). *Representation Misdirection for Unlearning (RMU)*.
+7. Zhao, Y., et al. (2024). *DPO for LLM Unlearning / Forget-me-not*.
+8. Ilharco, G., et al. (2023). *Editing Models with Task Arithmetic*.
+9. Xu, Z., et al. (2024). *A Comprehensive Survey on Machine Unlearning for Large Language Models*.
+
+### Методы оценки
+10. Thomas, M., et al. (2024). *The Unlearning Benchmark: How to evaluate if an LLM actually forgot*.
+
+---
+
+
+---
+
